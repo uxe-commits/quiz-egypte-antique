@@ -3,7 +3,7 @@ create table if not exists public.quiz_rooms (
   code text primary key check (code ~ '^[0-9]{6}$'),
   status text not null default 'lobby' check (status in ('lobby','playing','finished')),
   question_index integer not null default -1,
-  deadline timestamptz,
+  deadline timestamptz,\n  revealed boolean not null default false,
   created_at timestamptz not null default now()
 );
 create table if not exists public.quiz_players (
