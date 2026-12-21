@@ -118,7 +118,7 @@ const extraQuestions=[
 ["Chronologie","À quoi correspond l’année 394 apr. J.-C. ?","Dernière inscription hiéroglyphique connue","Conquête arabe","Fondation du Caire","Découverte de Rosette",0,"394 correspond à la dernière inscription hiéroglyphique connue à Philae. La conquête arabe date de 639–642, Le Caire de 969 et Rosette de 1799."],
 ["Chronologie","Quelle succession est correcte ?","Découverte de Rosette, transfert aux Britanniques, déchiffrement","Déchiffrement, découverte, transfert","Transfert, déchiffrement, découverte","Découverte, déchiffrement, transfert",0,"La pierre est découverte en 1799, transférée aux Britanniques en 1801, puis Champollion annonce le déchiffrement en 1822. Ces étapes sont distinctes."]
 ].map(([t,q,a,b,c,d,correct,e])=>({t,q,a:[a,b,c,d],c:correct,e}));
-questions=questions.concat(extraQuestions.slice(0,60));
+questions=questions.concat([...extraQuestions.slice(0,50),...extraQuestions.slice(-10)]);
 function selectQuestions(code){let seed=0;for(const ch of String(code))seed=(seed*31+ch.charCodeAt(0))>>>0;const pool=[...questions];for(let i=pool.length-1;i>0;i--){seed=(seed*1664525+1013904223)>>>0;const j=seed%(i+1);[pool[i],pool[j]]=[pool[j],pool[i]];}return pool.slice(0,20).map(q=>{const opts=q.a.map((v,i)=>({v,ok:i===q.c}));for(let i=opts.length-1;i>0;i--){seed=(seed*1664525+1013904223)>>>0;const j=seed%(i+1);[opts[i],opts[j]]=[opts[j],opts[i]];}return {...q,a:opts.map(x=>x.v),c:opts.findIndex(x=>x.ok)};});}
 
 const $=id=>document.getElementById(id);
