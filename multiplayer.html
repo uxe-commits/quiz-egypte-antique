@@ -182,7 +182,7 @@ questions=questions.concat([...extraQuestions.slice(0,50),...extraQuestions.slic
 function selectQuestions(code){let seed=0;for(const ch of String(code))seed=(seed*31+ch.charCodeAt(0))>>>0;const pool=[...questions];for(let i=pool.length-1;i>0;i--){seed=(seed*1664525+1013904223)>>>0;const j=seed%(i+1);[pool[i],pool[j]]=[pool[j],pool[i]];}return pool.slice(0,20).map(q=>{const opts=q.a.map((v,i)=>({v,ok:i===q.c}));for(let i=opts.length-1;i>0;i--){seed=(seed*1664525+1013904223)>>>0;const j=seed%(i+1);[opts[i],opts[j]]=[opts[j],opts[i]];}return {...q,a:opts.map(x=>x.v),c:opts.findIndex(x=>x.ok)};});}
 
 const $=id=>document.getElementById(id);
-const MAIN_ROOM="salon-principal";
+const MAIN_ROOM="000001";
 let db=null,room=MAIN_ROOM,player=null,isHost=false,channel=null,idx=-1,clockTimer=null,deadline=0,answered=false,players=[],revealed=false,processingReveal=false,roundAnswers=[];
 function show(id){["setup","game","finish"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
